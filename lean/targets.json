@@ -24,6 +24,30 @@
           "value": "该不等式用两个约化态的次熵之和给出联合量子态次熵的上界，涵盖相关态和纠缠态。"
         }
       },
+      "review": {
+        "boundary_cases": "Trace one excludes empty joint coordinates. Dimension one, rank-deficient densities, zero and repeated eigenvalues are covered.",
+        "correspondence": {
+          "conclusion": "Q of the joint state is bounded above by Q of the A marginal plus Q of the B marginal.",
+          "correspondence": "Choosing local orthonormal bases identifies the tensor product with the product of the coordinate types and both partial traces with the displayed sums. Conversely a Lean positive semidefinite trace-one matrix in these coordinates is a bipartite density operator. Unitary invariance, the distinct positive spectral formula and continuity identify the three determinant-integral terms with the source Q.",
+          "definitions": "Density states are positive semidefinite trace-one complex matrices in local orthonormal bases. Contracting B retains A and contracting A retains B. The determinant integral equals the normalized spectral subentropy on positive distinct spectra and its continuous extension everywhere on the density domain.",
+          "hypotheses": "The two systems are arbitrary and finite dimensional. The input is one positive semidefinite trace-one operator on their tensor product.",
+          "reviewer": "site-review-obyyTP2vU_GIgaiITanQLI7JIeNn_YnTYeCI442qzuw",
+          "scope": "This is the entire bipartite conjecture, including both the product-state case of Proposition 3 and correlated or entangled states. Conjecture 2 concerns conditional subentropy and guessing probability and has its own statement.",
+          "source_statement": "Datta, Dorlas, Jozsa and Benatti, Properties of subentropy, arXiv:1310.1312v1, §2.3.1, p. 7, Conjecture 1, with the reduced-state context on p. 6 and the natural-log spectral definition and limiting convention in §1, Equation (1)."
+        },
+        "dependencies": "Original PDF arXiv:1310.1312v1 pp. 1–2 and 6–7. Mathlib complex matrices, finite sums, determinant and Lebesgue integration. The formal correspondence uses the unitary-invariance, spectral-formula and continuity results at TrureTuring e1232e1d7d19b06c360ba2a2ced25cdf56be908e.",
+        "domains": "Independent finite coordinate types A and B and complex matrices indexed by A × B. The functional integrates over positive real t and takes real values.",
+        "evidence": {
+          "audit_sha256": "1bf2aa44206f57ae9879bdcf5a7efd965fbba0bffc1a7b8e050e690d65a310e7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7e8be93b923c8bb0eec7870700e7ac10ef1c6a51c4bc4e202d57d6fe3d99b2dc"
+        },
+        "nonvacuity": "A rank-one projector onto any product basis vector is a density matrix. Both product and nonproduct states occur in the quantified domain.",
+        "preparer": "site-publication-89ade48d13e771531bfe77b70673fbf78c4e1173",
+        "reviewer": "site-review-obyyTP2vU_GIgaiITanQLI7JIeNn_YnTYeCI442qzuw",
+        "source_sha256": "084c42e4fcb4a3be4e4914e4b3e7556d05fa12705b9237e8b5cb12e7526672c0",
+        "target_digest": "d3ddd9a925994fb83b0b7289b5cd3e419d2d5d63d0ee8e8263597adac539396b"
+      },
       "source": {
         "authors": [
           "Nilanjana Datta",
@@ -37,7 +61,7 @@
         "revision": "89ade48d13e771531bfe77b70673fbf78c4e1173",
         "sha256": "084c42e4fcb4a3be4e4914e4b3e7556d05fa12705b9237e8b5cb12e7526672c0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d3ddd9a925994fb83b0b7289b5cd3e419d2d5d63d0ee8e8263597adac539396b"
     }
   }

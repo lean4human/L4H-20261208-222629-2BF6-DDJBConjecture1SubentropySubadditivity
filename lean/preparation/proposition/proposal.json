@@ -1,0 +1,96 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A$ and $B$ be finite-dimensional complex quantum systems and let $\\rho_{AB}$ be an arbitrary positive semidefinite trace-one operator on $A\\otimes B$.",
+      "id": "bipartite-density-state",
+      "lean_fragment": "∀ {A : Type u} {B : Type v} [Fintype A] [DecidableEq A]\n    [Fintype B] [DecidableEq B] (ρ : Matrix (A × B) (A × B) ℂ),\n    ρ.PosSemidef → ρ.trace = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its marginals are $\\rho_A=\\operatorname{Tr}_B\\rho_{AB}$ and $\\rho_B=\\operatorname{Tr}_A\\rho_{AB}$.",
+      "id": "partial-traces",
+      "lean_fragment": "dattaSubentropy (fun a a' : A => ∑ b : B, ρ (a, b) (a', b)) +\n      dattaSubentropy (fun b b' : B => ∑ a : A, ρ (a, b) (a, b'))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For an $n$-dimensional density matrix with positive pairwise distinct eigenvalues $\\lambda_i$, define subentropy by\n$$Q(\\rho)=-\\sum_{i=1}^{n}\\frac{\\lambda_i^n\\ln\\lambda_i}{\\prod_{j\\ne i}(\\lambda_i-\\lambda_j)}.$$\nUse its continuous extension for repeated or zero eigenvalues.",
+      "id": "spectral-subentropy",
+      "lean_fragment": "  ∫ t in Set.Ioi (0 : ℝ),\n    t / (1 + t) - ((Matrix.det (1 + (t⁻¹ : ℝ) • matrix)).re)⁻¹",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does subadditivity hold for every such bipartite state?\n$$Q(\\rho_{AB})\\le Q(\\rho_A)+Q(\\rho_B).$$",
+      "id": "subadditivity",
+      "lean_fragment": "dattaSubentropy ρ ≤\n      dattaSubentropy (fun a a' : A => ∑ b : B, ρ (a, b) (a', b)) +\n      dattaSubentropy (fun b b' : B => ∑ a : A, ρ (a, b) (a, b'))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-89ade48d13e771531bfe77b70673fbf78c4e1173",
+  "reading": {
+    "en": {
+      "contribution": "The target quantifies over arbitrary finite-dimensional bipartite density states. The coordinate partial traces and the determinant-integral form give the inequality in Conjecture 1, including singular states and repeated eigenvalues.",
+      "credit": "Nilanjana Datta, Tony Dorlas, Richard Jozsa and Fabio Benatti posed Conjecture 1 in Properties of subentropy, arXiv:1310.1312v1, §2.3.1, p. 7 (2013, journal version 2014). Pratik Patil, Entropy 28(11), 1283 (2026), Theorem 2, proves the inequality and characterizes equality. The pinned TrureTuring declaration subentropy_subadditive establishes the full inequality in Lean.",
+      "motivation": "Datta, Dorlas, Jozsa and Benatti asked whether subentropy obeys the bipartite subadditivity inequality familiar from von Neumann entropy. Proposition 3 proves the product-state case.",
+      "statement": "Let $A$ and $B$ be finite-dimensional complex quantum systems and let $\\rho_{AB}$ be an arbitrary positive semidefinite trace-one operator on $A\\otimes B$. Its marginals are $\\rho_A=\\operatorname{Tr}_B\\rho_{AB}$ and $\\rho_B=\\operatorname{Tr}_A\\rho_{AB}$.\n\nFor an $n$-dimensional density matrix with positive pairwise distinct eigenvalues $\\lambda_i$, define subentropy by\n$$Q(\\rho)=-\\sum_{i=1}^{n}\\frac{\\lambda_i^n\\ln\\lambda_i}{\\prod_{j\\ne i}(\\lambda_i-\\lambda_j)}.$$\nUse its continuous extension for repeated or zero eigenvalues.\n\nDoes subadditivity hold for every such bipartite state?\n$$Q(\\rho_{AB})\\le Q(\\rho_A)+Q(\\rho_B).$$",
+      "title": "Datta–Dorlas–Jozsa–Benatti Conjecture 1 on subadditivity of subentropy"
+    },
+    "zh": {
+      "contribution": "目标量化任意有限维双体密度态。坐标偏迹和行列式积分给出猜想 1 的不等式，涵盖奇异态与重复特征值。",
+      "credit": "Nilanjana Datta、Tony Dorlas、Richard Jozsa 和 Fabio Benatti 在《Properties of subentropy》arXiv:1310.1312v1（2013 年，期刊版发表于 2014 年）第 2.3.1 节第 7 页提出猜想 1。Pratik Patil 在 Entropy 28(11), 1283 (2026) 定理 2 证明完整不等式并刻画等号。固定版本的 TrureTuring 声明 subentropy_subadditive 给出完整的 Lean 证明。",
+      "motivation": "Datta、Dorlas、Jozsa 和 Benatti 问次熵是否满足冯诺依曼熵所具有的双体次可加性。原文命题 3 证明了乘积态情形。",
+      "statement": "设 $A$ 和 $B$ 为有限维复量子系统，$\\rho_{AB}$ 为 $A\\otimes B$ 上任意迹为一的半正定算子。其约化态为 $\\rho_A=\\operatorname{Tr}_B\\rho_{AB}$ 和 $\\rho_B=\\operatorname{Tr}_A\\rho_{AB}$。\n\n对特征值 $\\lambda_i$ 两两不同且均为正的 $n$ 维密度矩阵，次熵定义为\n$$Q(\\rho)=-\\sum_{i=1}^{n}\\frac{\\lambda_i^n\\ln\\lambda_i}{\\prod_{j\\ne i}(\\lambda_i-\\lambda_j)}.$$\n有重特征值或零特征值时取连续延拓。\n\n次熵对所有这样的双体态都满足次可加性吗？\n$$Q(\\rho_{AB})\\le Q(\\rho_A)+Q(\\rho_B).$$",
+      "title": "Datta–Dorlas–Jozsa–Benatti 猜想 1 关于次熵的次可加性"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-222629-2BF6-DDJBConjecture1SubentropySubadditivity",
+  "review_scope": {
+    "boundary_cases": "Trace one excludes empty joint coordinates. Dimension one, rank-deficient densities, zero and repeated eigenvalues are covered.",
+    "correspondence": {
+      "conclusion": "Q of the joint state is bounded above by Q of the A marginal plus Q of the B marginal.",
+      "correspondence": "Choosing local orthonormal bases identifies the tensor product with the product of the coordinate types and both partial traces with the displayed sums. Conversely a Lean positive semidefinite trace-one matrix in these coordinates is a bipartite density operator. Unitary invariance, the distinct positive spectral formula and continuity identify the three determinant-integral terms with the source Q.",
+      "definitions": "Density states are positive semidefinite trace-one complex matrices in local orthonormal bases. Contracting B retains A and contracting A retains B. The determinant integral equals the normalized spectral subentropy on positive distinct spectra and its continuous extension everywhere on the density domain.",
+      "hypotheses": "The two systems are arbitrary and finite dimensional. The input is one positive semidefinite trace-one operator on their tensor product.",
+      "reviewer": "site-review-obyyTP2vU_GIgaiITanQLI7JIeNn_YnTYeCI442qzuw",
+      "scope": "This is the entire bipartite conjecture, including both the product-state case of Proposition 3 and correlated or entangled states. Conjecture 2 concerns conditional subentropy and guessing probability and has its own statement.",
+      "source_statement": "Datta, Dorlas, Jozsa and Benatti, Properties of subentropy, arXiv:1310.1312v1, §2.3.1, p. 7, Conjecture 1, with the reduced-state context on p. 6 and the natural-log spectral definition and limiting convention in §1, Equation (1)."
+    },
+    "dependencies": "Original PDF arXiv:1310.1312v1 pp. 1–2 and 6–7. Mathlib complex matrices, finite sums, determinant and Lebesgue integration. The formal correspondence uses the unitary-invariance, spectral-formula and continuity results at TrureTuring e1232e1d7d19b06c360ba2a2ced25cdf56be908e.",
+    "domains": "Independent finite coordinate types A and B and complex matrices indexed by A × B. The functional integrates over positive real t and takes real values.",
+    "nonvacuity": "A rank-one projector onto any product basis vector is a density matrix. Both product and nonproduct states occur in the quantified domain.",
+    "preparer": "site-publication-89ade48d13e771531bfe77b70673fbf78c4e1173",
+    "reviewer": "site-review-obyyTP2vU_GIgaiITanQLI7JIeNn_YnTYeCI442qzuw",
+    "source_sha256": "084c42e4fcb4a3be4e4914e4b3e7556d05fa12705b9237e8b5cb12e7526672c0",
+    "target_digest": "d3ddd9a925994fb83b0b7289b5cd3e419d2d5d63d0ee8e8263597adac539396b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Nilanjana Datta",
+      "Tony Dorlas",
+      "Richard Jozsa",
+      "Fabio Benatti"
+    ],
+    "locator": "§2.3.1, Conjecture 1, p. 7, with context on p. 6 and the definition in §1, eq. (1).",
+    "path": "README.md",
+    "prior_credit": "Datta, Dorlas, Jozsa and Benatti prove the product-state case in Proposition 3. Zhang, Singh and Pati restate the general question in §7.1 of arXiv:1510.08859v2. Pratik Patil proves the full inequality in Theorem 2 of Entropy 28(11), 1283 (2026), and characterizes equality. The paper cites the earlier public Lean development in reference [9]. TrureTuring's D5.S3.Quantum.Subentropy.Subadditivity.subentropy_subadditive at e1232e1d7d19b06c360ba2a2ced25cdf56be908e proves the full bipartite inequality.",
+    "revision": "89ade48d13e771531bfe77b70673fbf78c4e1173",
+    "sha256": "084c42e4fcb4a3be4e4914e4b3e7556d05fa12705b9237e8b5cb12e7526672c0"
+  },
+  "source_digest": "084c42e4fcb4a3be4e4914e4b3e7556d05fa12705b9237e8b5cb12e7526672c0",
+  "sources": {
+    "README.md": {
+      "sha256": "084c42e4fcb4a3be4e4914e4b3e7556d05fa12705b9237e8b5cb12e7526672c0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Matrix.Order\nimport Mathlib.MeasureTheory.Integral.Bochner.Set\nimport Mathlib.MeasureTheory.Measure.Lebesgue.Basic\n\nopen scoped BigOperators ComplexOrder\n\nuniverse u v\n\n/-- Subentropy in determinant-integral form, with natural-log normalization. -/\nnoncomputable def dattaSubentropy {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (matrix : Matrix ι ι ℂ) : ℝ :=\n  ∫ t in Set.Ioi (0 : ℝ),\n    t / (1 + t) - ((Matrix.det (1 + (t⁻¹ : ℝ) • matrix)).re)⁻¹\n\n/-- Datta–Dorlas–Jozsa–Benatti, Conjecture 1 on all finite bipartite density states. -/\ndef wishpool_target_prop : Prop :=\n  ∀ {A : Type u} {B : Type v} [Fintype A] [DecidableEq A]\n    [Fintype B] [DecidableEq B] (ρ : Matrix (A × B) (A × B) ℂ),\n    ρ.PosSemidef → ρ.trace = 1 →\n    dattaSubentropy ρ ≤\n      dattaSubentropy (fun a a' : A => ∑ b : B, ρ (a, b) (a', b)) +\n      dattaSubentropy (fun b b' : B => ∑ a : A, ρ (a, b) (a, b'))\n",
+    "state": "preparing",
+    "target_digest": "d3ddd9a925994fb83b0b7289b5cd3e419d2d5d63d0ee8e8263597adac539396b"
+  },
+  "target_id": "proposition"
+}

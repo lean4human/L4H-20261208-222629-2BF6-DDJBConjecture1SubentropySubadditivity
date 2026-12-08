@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "If either coordinate type is empty the joint trace is zero. Dimension one is allowed.",
+      "clause": "bipartite-density-state",
+      "conclusion": "The inequality is required of each admissible joint density matrix.",
+      "definitions": "A local orthonormal basis for each system identifies joint operators with matrices on the product of the two coordinate sets.",
+      "dependencies": "arXiv:1310.1312v1 §1 and §2.3.1. Matrix positivity and trace in Mathlib.",
+      "hypotheses": "PosSemidef and trace one are precisely the two density-matrix hypotheses.",
+      "nonvacuity": "For any pair of positive dimensions, the projector onto one product basis vector has trace one and is positive semidefinite.",
+      "quantifiers": "Every pair of finite complex systems and every joint state are quantified. Finite coordinate types are independent.",
+      "scope_and_credit": "The bipartite setting is that of Datta, Dorlas, Jozsa and Benatti in the paragraph preceding Conjecture 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A one-dimensional system gives a single term when traced out. Zero eigenvalues in either marginal are admissible.",
+      "clause": "partial-traces",
+      "conclusion": "The right-hand side sums the subentropies of the two reduced density states.",
+      "definitions": "The first sum contracts the B index, retaining A. The second contracts the A index, retaining B.",
+      "dependencies": "arXiv:1310.1312v1 §2.3.1. The coordinate expression for the partial trace in a product orthonormal basis.",
+      "hypotheses": "Each marginal inherits positivity and trace one from the joint matrix. The target imposes no condition on correlations.",
+      "nonvacuity": "For a product of pure states the two sums give the respective local pure projectors.",
+      "quantifiers": "Both partial traces are evaluated for the same arbitrary joint matrix.",
+      "scope_and_credit": "The reduced states in Conjecture 1 come from one joint state.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A trace-one spectrum is approximated by positive pairwise distinct spectra by mixing it with a fixed distinct positive normalized spectrum and avoiding the finitely many collisions. The integral is integrable and continuous on the full density domain.",
+      "clause": "spectral-subentropy",
+      "conclusion": "The integral equals Q as defined in the source. Continuity gives the same value at zero or repeated eigenvalues.",
+      "definitions": "For a positive semidefinite input and t > 0 the determinant is real and positive. Unitary invariance reduces the integral to a diagonal spectrum, and the normalized integral yields the negative sum in Equation (1) with natural logarithms and exponent equal to dimension.",
+      "dependencies": "arXiv:1310.1312v1 §1 Equation (1). TrureTuring e1232e1d7d19b06c360ba2a2ced25cdf56be908e, Basic.matrixSubentropy_isometric_embedding, SpectralFormula.matrixSubentropy_diagonal_eq_distinct_formula and DensityKernel.continuousOn_matrixSubentropy.",
+      "hypotheses": "The positive pairwise distinct spectrum is the evaluation domain of the displayed spectral expression. The inequality itself requires only positivity and trace one.",
+      "nonvacuity": "Positive distinct normalized spectra exist in every positive dimension. On a rank-one projector the determinant is 1 + 1/t and the two terms cancel.",
+      "quantifiers": "The same determinant-integral functional applies to the joint matrix and to each reduced matrix in its own dimension.",
+      "scope_and_credit": "The functional preserves the original normalization and its continuous extension. The Lean determinant-integral development is credited to TrureTuring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The nonstrict inequality includes equality, pure states, repeated spectra and singular joint or reduced matrices.",
+      "clause": "subadditivity",
+      "conclusion": "The joint subentropy is at most the sum of the two marginal subentropies.",
+      "definitions": "The three Q terms are the determinant-integral subentropies of the joint and its two marginals.",
+      "dependencies": "arXiv:1310.1312v1 §2.3.1, Conjecture 1. The exact statement is restated in arXiv:1510.08859v2 §7.1.",
+      "hypotheses": "An arbitrary finite bipartite positive semidefinite trace-one state.",
+      "nonvacuity": "The universal claim includes mixed states and the Bell state on two qubits.",
+      "quantifiers": "All finite-dimensional bipartite states, including states with entanglement or classical correlations.",
+      "scope_and_credit": "Conjecture 1 was posed by Datta, Dorlas, Jozsa and Benatti. Proposition 3 proves the product-state case. Pratik Patil’s 2026 Theorem 2 and the pinned TrureTuring theorem establish the general inequality.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7e8be93b923c8bb0eec7870700e7ac10ef1c6a51c4bc4e202d57d6fe3d99b2dc",
+  "repository": "lean4human/L4H-20261208-222629-2BF6-DDJBConjecture1SubentropySubadditivity",
+  "reviewer_operation": "site-review-obyyTP2vU_GIgaiITanQLI7JIeNn_YnTYeCI442qzuw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed v1 names the four proposers and gives the unrestricted bipartite comparison in Conjecture 1. Its preceding paragraph gives the two reduced states, and §1 gives the natural-log normalization and the continuous extension. The frozen manuscript and Lean target preserve these data, both marginal contractions and the inequality direction. Proposition 3 covers products. Conjecture 2 and the question answered in §2.6 concern distinct statements. The 2016 restatement and 2026 Theorem 2 confirm the scope and later written status.",
+  "source_digest": "084c42e4fcb4a3be4e4914e4b3e7556d05fa12705b9237e8b5cb12e7526672c0",
+  "target_id": "proposition"
+}

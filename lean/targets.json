@@ -9,5 +9,36 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-222629-2BF6-DDJBConjecture1SubentropySubadditivity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A$ and $B$ be finite-dimensional complex quantum systems and let $\\rho_{AB}$ be an arbitrary positive semidefinite trace-one operator on $A\\otimes B$. Its marginals are $\\rho_A=\\operatorname{Tr}_B\\rho_{AB}$ and $\\rho_B=\\operatorname{Tr}_A\\rho_{AB}$.\n\nFor an $n$-dimensional density matrix with positive pairwise distinct eigenvalues $\\lambda_i$, define subentropy by\n$$Q(\\rho)=-\\sum_{i=1}^{n}\\frac{\\lambda_i^n\\ln\\lambda_i}{\\prod_{j\\ne i}(\\lambda_i-\\lambda_j)}.$$\nUse its continuous extension for repeated or zero eigenvalues.\n\nDoes subadditivity hold for every such bipartite state?\n$$Q(\\rho_{AB})\\le Q(\\rho_A)+Q(\\rho_B).$$",
+          "title": "Datta–Dorlas–Jozsa–Benatti Conjecture 1 on subadditivity of subentropy",
+          "value": "The inequality bounds the subentropy of a joint quantum state by the subentropies of its two marginals, including correlated and entangled states."
+        },
+        "zh": {
+          "statement": "设 $A$ 和 $B$ 为有限维复量子系统，$\\rho_{AB}$ 为 $A\\otimes B$ 上任意迹为一的半正定算子。其约化态为 $\\rho_A=\\operatorname{Tr}_B\\rho_{AB}$ 和 $\\rho_B=\\operatorname{Tr}_A\\rho_{AB}$。\n\n对特征值 $\\lambda_i$ 两两不同且均为正的 $n$ 维密度矩阵，次熵定义为\n$$Q(\\rho)=-\\sum_{i=1}^{n}\\frac{\\lambda_i^n\\ln\\lambda_i}{\\prod_{j\\ne i}(\\lambda_i-\\lambda_j)}.$$\n有重特征值或零特征值时取连续延拓。\n\n次熵对所有这样的双体态都满足次可加性吗？\n$$Q(\\rho_{AB})\\le Q(\\rho_A)+Q(\\rho_B).$$",
+          "title": "Datta–Dorlas–Jozsa–Benatti 猜想 1 关于次熵的次可加性",
+          "value": "该不等式用两个约化态的次熵之和给出联合量子态次熵的上界，涵盖相关态和纠缠态。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Nilanjana Datta",
+          "Tony Dorlas",
+          "Richard Jozsa",
+          "Fabio Benatti"
+        ],
+        "locator": "§2.3.1, Conjecture 1, p. 7, with context on p. 6 and the definition in §1, eq. (1).",
+        "path": "README.md",
+        "prior_credit": "Datta, Dorlas, Jozsa and Benatti prove the product-state case in Proposition 3. Zhang, Singh and Pati restate the general question in §7.1 of arXiv:1510.08859v2. Pratik Patil proves the full inequality in Theorem 2 of Entropy 28(11), 1283 (2026), and characterizes equality. The paper cites the earlier public Lean development in reference [9]. TrureTuring's D5.S3.Quantum.Subentropy.Subadditivity.subentropy_subadditive at e1232e1d7d19b06c360ba2a2ced25cdf56be908e proves the full bipartite inequality.",
+        "revision": "89ade48d13e771531bfe77b70673fbf78c4e1173",
+        "sha256": "084c42e4fcb4a3be4e4914e4b3e7556d05fa12705b9237e8b5cb12e7526672c0"
+      },
+      "state": "preparing",
+      "target_digest": "d3ddd9a925994fb83b0b7289b5cd3e419d2d5d63d0ee8e8263597adac539396b"
+    }
+  }
 }
